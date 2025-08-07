@@ -1,0 +1,53 @@
+training:
+  batch_size: 64
+  learning_rate: 0.001
+  weight_decay: 0.01
+  max_epochs: 100
+  early_stopping_patience: 10
+  gradient_clip_val: 1.0
+  accumulate_grad_batches: 1
+  lr_factor: 0.5
+  lr_patience: 5
+  
+data:
+  sequence_length: 288
+  forecast_horizon: 288
+  train_split: 0.7
+  val_split: 0.15
+  test_split: 0.15
+  num_workers: 4
+  pin_memory: true
+  
+loss_weights:
+  crps: 1.0
+  volatility_mse: 0.1
+  skewness_mse: 0.1
+  kurtosis_mse: 0.1
+  mean_mse: 0.1
+  autocorr_mse: 0.1
+  jump_mse: 0.1
+  uncertainty: 0.05
+  
+monte_carlo:
+  num_simulations: 100
+  simulation_steps: 288
+  
+checkpointing:
+  checkpoint_dir: "models_saved"
+  save_top_k: 3
+  save_last: true
+  
+logging:
+  use_wandb: false
+  wandb_project: "crypto-prediction"
+  experiment_name: "distribution-predictor"
+  log_every_n_steps: 50
+  
+hardware:
+  accelerator: "auto"
+  devices: "auto"
+  precision: 32
+  
+validation:
+  validation_frequency: 1
+  num_validation_batches: 10 

@@ -1,0 +1,42 @@
+# MongoDB Database Configuration
+database:
+  # Connection Settings
+  connection_string: "mongodb://localhost:27017/crypto_predictions"
+  
+  # Alternative connection strings:
+  # Local MongoDB: "mongodb://localhost:27017/crypto_predictions"
+  # MongoDB Atlas: "mongodb+srv://username:password@cluster.mongodb.net/crypto_predictions"
+  # Docker MongoDB: "mongodb://mongo:27017/crypto_predictions"
+  
+  # Database name
+  database_name: "crypto_predictions"
+  
+  # Collections
+  collections:
+    predictions: "predictions"
+    metadata: "metadata"
+    performance: "performance"
+    features: "features"
+  
+  # Connection settings
+  connection_options:
+    max_pool_size: 100
+    min_pool_size: 10
+    max_idle_time_ms: 30000
+    server_selection_timeout_ms: 5000
+    socket_timeout_ms: 20000
+  
+  # Index settings
+  indexes:
+    predictions:
+      - ["timestamp", 1]
+      - ["asset", 1, "timestamp", 1]
+    performance:
+      - ["timestamp", 1]
+      - ["asset", 1, "timestamp", 1]
+    metadata:
+      - ["model_version", 1]
+      - ["asset", 1]
+  
+  # Data retention (days)
+  retention_days: 30 
